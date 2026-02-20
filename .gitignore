@@ -1,7 +1,11 @@
-.idea
-.idea/*
-
-# Dependency directories
+# Dependencies
 node_modules
-jspm_packages
 
+# IDE
+.idea
+
+# OS
+.DS_Store
+
+# Coverage
+coverage

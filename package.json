@@ -1,37 +1,35 @@
 {
   "name": "formater",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Lightweight value formatter for numbers, dates, currencies and more with i18n support",
+  "type": "module",
+  "main": "src/formater.js",
+  "exports": {
+    ".": "./src/formater.js"
+  },
   "repository": {
     "type": "git",
     "url": "git://github.com/low-res/formater.git"
   },
+  "keywords": [
+    "format",
+    "formatter",
+    "number",
+    "date",
+    "currency",
+    "i18n",
+    "localization"
+  ],
+  "author": "low-res",
   "license": "MIT",
-  "format": "amd",
-  "jspm": {
-    "main": "formater",
-    "directories": {
-      "lib": "src",
-      "test": "tests"
-    },
-    "dependencies": {
-      "lodash": "npm:lodash@^4.17.4",
-      "moment": "npm:moment@^2.18.1",
-      "numeral": "npm:numeral@^2.0.6"
-    },
-    "devDependencies": {
-      "jasmine-core": "npm:jasmine-core@^2.7.0",
-      "karma": "npm:karma@^1.7.0",
-      "karma-chrome-launcher": "npm:karma-chrome-launcher@^2.2.0",
-      "karma-jasmine": "npm:karma-jasmine@^1.1.0",
-      "karma-systemjs": "npm:karma-systemjs@^0.16.0"
-    }
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
-    "jasmine-core": "^2.7.0",
-    "jspm": "^0.16.53",
-    "karma": "^1.7.0",
-    "karma-chrome-launcher": "^2.2.0",
-    "karma-jasmine": "^1.1.0",
-    "karma-systemjs": "^0.16.0"
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

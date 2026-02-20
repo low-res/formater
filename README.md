@@ -1,46 +1,113 @@
-# formater
-VERY basic formater. Takes a number or date and converts it to a nicely formated string.
+# Formater
 
-The module will return a singleton instance of the Formater.
- 
-## Usage 
- 
-`var formatedString = Formater.formatValueToType( 1000, "float" );`
+A lightweight, zero-dependency formatter for numbers, dates, currencies and more with i18n support.
 
-There are several default formats defined:
+## Installation
 
-* float (precission 2)
-* float-1 (precision 1)
-* int
-* percent
-* percent-ceil
-* time
-* date
-* currency
+```bash
+npm install formater
+```
 
-## i18l
+## Usage
 
-Currently `en` and `de` are supportet
+```javascript
+import Formater from 'formater';
 
-Change the locale with:
+// Format a number
+Formater.formatValueToType(1000, 'float');     // "1,000.00"
+Formater.formatValueToType(1000, 'int');       // "1,000"
+Formater.formatValueToType(1000, 'currency');  // "$ 1,000.00"
 
-`Formater.setLocale('de');`
+// Format a date
+Formater.formatValueToType('2024-03-15', 'date');  // "2024-03-15"
 
-request the currently set locale with `Formater.getLocale();`
- 
-## custom formats
+// Format with German locale
+Formater.setLocale('de');
+Formater.formatValueToType(1000, 'float');     // "1.000,00"
+Formater.formatValueToType(1000, 'currency');  // "€ 1.000,00"
+Formater.formatValueToType('2024-03-15', 'date');  // "15.03.2024"
+```
 
-You can also define your own formats. Every format is defined in an object.
+## Built-in Formats
 
-<pre>Formater.addCustomFormat( "xyz", function( initialValue, currentLocale ){
-                                         var formatedValue = initialValue;
-                                         return formatedValue;
-                                     } );                                      
-</pre>
+| Format | Description | Example (en) | Example (de) |
+|--------|-------------|--------------|--------------|
+| `float` | Number with 2 decimals | `1,000.00` | `1.000,00` |
+| `float-1` | Number with 1 decimal | `1,000.0` | `1.000,0` |
+| `int` | Integer with thousand separators | `1,000` | `1.000` |
+| `percent` | Percentage with 1 decimal | `12.0 %` | `12,0 %` |
+| `percent-ceil` | Rounded percentage | `34 %` | `34 %` |
+| `time` | Seconds to HH:MM:SS | `17:44:06` | `17:44:06` |
+| `date` | Date formatting | `2024-03-15` | `15.03.2024` |
+| `currency` | Currency formatting | `$ 1,000.00` | `€ 1.000,00` |
 
-then use it with:
+## Localization
 
-`var formatedString = Formater.formatValueToType( 1000, "xyz" );`
+Currently supported locales: `en` (default), `de`
 
+```javascript
+// Set locale
+Formater.setLocale('de');
 
+// Get current locale
+Formater.getLocale();  // "de"
+```
 
+## Custom Formats
+
+Define your own format processors:
+
+```javascript
+// Add a custom format
+Formater.addCustomFormat('uppercase', (value, locale) => {
+  return String(value).toUpperCase();
+});
+
+// Use it
+Formater.formatValueToType('hello', 'uppercase');  // "HELLO"
+
+// Remove it
+Formater.removeCustomFormat('uppercase');
+```
+
+The processor function receives:
+- `value` - The value to format
+- `locale` - The current locale string
+- `context` - Optional context passed to `formatValueToType`
+
+## API
+
+### `formatValueToType(value, formatId, [context])`
+Format a value using the specified format.
+
+### `setLocale(locale)`
+Set the locale for formatting (e.g., `'en'`, `'de'`).
+
+### `getLocale()`
+Get the current locale.
+
+### `addCustomFormat(formatId, processorFunction)`
+Add a custom format definition.
+
+### `removeCustomFormat(formatId)`
+Remove a custom format definition.
+
+### `hasFormat(formatId)`
+Check if a format exists.
+
+## Features
+
+- Zero runtime dependencies
+- Uses native `Intl.NumberFormat` for number formatting
+- ES6 module syntax
+- Singleton pattern for consistent state
+- Extensible with custom formats
+
+## Requirements
+
+- Node.js >= 18.0.0
+- Modern browser with `Intl` support
+
+## License
+
+MIT
